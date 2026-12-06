@@ -3,61 +3,62 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>MEGAWAVE</title>
+<title>MEGAWAVE - AI Trading Platform</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <style>
-/* DERIV RED & BLACK TERMINAL THEME */
+/* MEGAWAVE DARK MAROON BRANDING & ADAPTIVE STYLING */
 :root {
-    --bg: #0e0e0e;                  
-    --card: #151717;                
-    --card-elevated: #1d2020;       
-    --card-border: #2a2d2d; 
-    --primary: #ff444f;             
-    --primary-hover: #eb3e48;
-    --success: #00a79e;             
-    --danger: #ff444f;              
-    --warning: #ff9c13;
-    --info: #377cfc;
-    --text: #ffffff;                
-    --muted: #999999;
-    --overlay-bg: rgba(0, 0, 0, 0.85);
-    --toast-bg: rgba(21, 23, 23, 0.96);
-    --nav-bg: #151717;
-    --input-bg: #0e0e0e;
+    --bg: #121216;                  
+    --card: #1c1c24;                
+    --card-elevated: #262632;       
+    --card-border: rgba(255, 255, 255, 0.08); 
+    --primary: #800020; /* Deep Maroon / Burgundy */
+    --primary-bright: #a01235;
+    --primary-hover: #660019;
+    --success: #00e676; /* Vivid Execution Green */             
+    --danger: #d32f2f;  /* Crimson Signal Red */              
+    --warning: #ffb300;
+    --info: #00b0ff;
+    --text: #f0f4f8;                
+    --muted: #8c9ba5;
+    --overlay-bg: rgba(18, 18, 22, 0.90);
+    --toast-bg: rgba(28, 28, 36, 0.96);
+    --nav-bg: rgba(18, 18, 22, 0.94);
+    --input-bg: rgba(255,255,255,0.05);
     --alpha-1: rgba(255,255,255,0.02);
     --alpha-2: rgba(255,255,255,0.04);
     --alpha-4: rgba(255,255,255,0.06);
     --alpha-6: rgba(255,255,255,0.09);             
-    --radius-ios: 8px;             
-    --radius-large: 12px;           
-    --glow-primary: rgba(255, 68, 79, 0.25);
+    --radius-ios: 12px;             
+    --radius-large: 20px;           
+    --glow-primary: rgba(128, 0, 32, 0.4);
 }
 
 [data-theme="light"] {
-    --bg: #f2f3f4;                  
+    --bg: #f2f3f7;                  
     --card: #ffffff;                
-    --card-elevated: #f8f9fa;       
-    --card-border: #d6dadb; 
-    --text: #0e0e0e;                
-    --muted: #6e6e6e;
-    --overlay-bg: rgba(14, 14, 14, 0.75);
-    --toast-bg: rgba(255, 255, 255, 0.98);
-    --nav-bg: #ffffff;
-    --input-bg: #f2f3f4;
+    --card-elevated: #e8eaee;       
+    --card-border: rgba(0, 0, 0, 0.08); 
+    --text: #111827;                
+    --muted: #6c757d;
+    --overlay-bg: rgba(242, 243, 247, 0.90);
+    --toast-bg: rgba(255, 255, 255, 0.96);
+    --nav-bg: rgba(242, 243, 247, 0.94);
+    --input-bg: rgba(0,0,0,0.03);
     --alpha-1: rgba(0,0,0,0.02);
     --alpha-2: rgba(0,0,0,0.04);
     --alpha-4: rgba(0,0,0,0.06);
-    --alpha-6: rgba(0,0,0,0.08);
+    --alpha-6: rgba(0,0,0,0.09);
 }
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     -webkit-tap-highlight-color: transparent;
     letter-spacing: -0.01em;
 }
@@ -78,7 +79,7 @@ body {
 
 .device {
     width: 100%;
-    max-width: 440px;
+    max-width: 430px;
     height: 100%;
     background: var(--bg);
     overflow: hidden;
@@ -96,38 +97,88 @@ button, input, select {
 
 button {
     cursor: pointer;
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 button:active {
-    transform: scale(0.98);
+    transform: scale(0.96);
+}
+
+/* TOP APP BAR (MATCHING REFERENCE SITE UI) */
+.app-top-bar {
+    background: var(--primary);
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #fff;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    z-index: 20;
+}
+
+.top-nav-pills {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+}
+
+.nav-pill {
+    background: rgba(0, 0, 0, 0.25);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.nav-pill.active {
+    background: var(--card-elevated);
+    color: #fff;
+    border-color: rgba(255,255,255,0.3);
+}
+
+.user-balance-badge {
+    background: rgba(0, 0, 0, 0.35);
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: #4cd964;
+    border: 1px solid rgba(255,255,255,0.15);
+    display: flex;
+    align-items: center;
+    gap: 4px;
 }
 
 /* THEME TOGGLE */
 .theme-bar {
-    width: 44px;
-    height: 22px;
-    background: var(--card-elevated);
-    border-radius: 4px;
-    border: 1px solid var(--card-border);
+    width: 40px;
+    height: 20px;
+    background: rgba(0,0,0,0.3);
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.2);
     position: relative;
     cursor: pointer;
-    transition: background 0.3s;
 }
 
 .theme-indicator {
-    width: 16px;
-    height: 16px;
-    background: var(--primary);
-    border-radius: 3px;
+    width: 14px;
+    height: 14px;
+    background: #ffffff;
+    border-radius: 50%;
     position: absolute;
     top: 2px;
     left: 2px;
-    transition: left 0.3s, background 0.3s;
+    transition: left 0.3s;
 }
 
 [data-theme="light"] .theme-indicator {
-    left: 24px;
+    left: 22px;
 }
 
 /* AUTHENTICATION */
@@ -138,12 +189,12 @@ button:active {
     background: var(--bg);
     display: flex;
     flex-direction: column;
-    padding: 36px 24px;
-    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 40px 24px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     overflow-y: auto;
 }
 
-.auth.hidden { opacity: 0; pointer-events: none; transform: scale(1.02); }
+.auth.hidden { opacity: 0; pointer-events: none; transform: scale(1.03); }
 
 .auth-top {
     display: flex;
@@ -154,43 +205,33 @@ button:active {
 }
 
 .auth-logo {
-    font-size: 1.9rem;
+    font-size: 2.2rem;
     font-weight: 900;
     color: var(--text);
     letter-spacing: -0.03em;
 }
-.auth-logo span { color: var(--primary); }
+.auth-logo span { color: var(--primary-bright); text-shadow: 0 0 15px var(--glow-primary); }
 
 .auth-card {
     background: var(--card);
     border: 1px solid var(--card-border);
     padding: 28px 24px;
     border-radius: var(--radius-large);
-    margin-top: 32px;
-    margin-bottom: 32px;
-    box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+    margin-top: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
     flex-shrink: 0;
 }
 
-.auth-title {
-    font-size: 1.35rem;
-    font-weight: 800;
-    margin-bottom: 4px;
-}
-
-.auth-sub {
-    color: var(--muted);
-    font-size: 0.85rem;
-    margin-bottom: 22px;
-}
+.auth-title { font-size: 1.4rem; font-weight: 800; margin-bottom: 6px; }
+.auth-sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 24px; }
 
 .auth-tabs {
     display: flex;
-    background: var(--input-bg);
-    border: 1px solid var(--card-border);
-    padding: 3px;
-    border-radius: var(--radius-ios);
-    margin-bottom: 22px;
+    background: var(--alpha-4);
+    padding: 4px;
+    border-radius: 12px;
+    margin-bottom: 24px;
 }
 
 .auth-tab {
@@ -199,20 +240,21 @@ button:active {
     color: var(--muted);
     font-weight: 700;
     padding: 10px 0;
-    border-radius: 6px;
+    border-radius: 9px;
     font-size: 0.85rem;
 }
 
 .auth-tab.active {
     background: var(--primary);
-    color: #ffffff;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
 }
 
 .input-group {
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    margin-bottom: 16px;
+    gap: 8px;
+    margin-bottom: 18px;
 }
 
 .input-label {
@@ -220,7 +262,7 @@ button:active {
     font-weight: 700;
     color: var(--muted);
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.03em;
 }
 
 .auth-input {
@@ -230,10 +272,9 @@ button:active {
     color: var(--text);
     font-size: 0.95rem;
     border: 1px solid var(--card-border);
-    transition: all 0.2s;
 }
 
-.auth-input:focus { border-color: var(--primary); }
+.auth-input:focus { border-color: var(--primary-bright); background: var(--alpha-6); }
 
 .auth-btn {
     width: 100%;
@@ -243,43 +284,42 @@ button:active {
     color: #fff;
     font-size: 0.95rem;
     font-weight: 800;
-    margin-top: 8px;
-    box-shadow: 0 6px 20px var(--glow-primary);
+    margin-top: 10px;
+    box-shadow: 0 8px 24px var(--glow-primary);
 }
 
 .auth-divider {
     text-align: center;
     color: var(--muted);
-    font-size: 0.75rem;
+    font-size: 0.8rem;
     font-weight: 700;
-    margin: 18px 0 8px;
+    margin: 18px 0 10px;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
 }
 
-/* HEADER */
+/* SUB HEADER */
 .header {
-    padding: 14px 20px;
+    padding: 14px 16px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: var(--card);
+    background: var(--bg);
     border-bottom: 1px solid var(--card-border);
     z-index: 10;
 }
 
-.brand { font-weight: 900; font-size: 1.25rem; letter-spacing: -0.02em; display: flex; align-items: center; gap: 6px; }
-.brand span { color: var(--primary); }
+.brand { font-weight: 900; font-size: 1.2rem; }
+.brand span { color: var(--primary-bright); }
 
 .header-controls { display: flex; align-items: center; gap: 10px; }
 
 .refresh-btn {
-    background: var(--card-elevated);
+    background: var(--card);
     border: 1px solid var(--card-border);
     color: var(--text);
     width: 34px;
     height: 34px;
-    border-radius: 6px;
+    border-radius: 50%;
     font-size: 1rem;
     display: flex;
     align-items: center;
@@ -287,26 +327,21 @@ button:active {
 }
 
 .account-selector {
-    padding: 8px 12px;
-    border: 1px solid var(--primary);
-    border-radius: 6px;
-    background: rgba(255, 68, 79, 0.08);
+    padding: 7px 12px;
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    background: var(--card);
     color: var(--text);
     font-size: 0.8rem;
     font-weight: 700;
 }
 
-.account-selector option {
-    background: var(--card);
-    color: var(--text);
-}
-
-/* MAIN */
+/* MAIN CONTENT */
 .main {
     flex: 1;
     overflow-y: auto;
     padding: 14px;
-    padding-bottom: 96px;
+    padding-bottom: 100px;
     display: flex;
     flex-direction: column;
     gap: 14px;
@@ -315,7 +350,7 @@ button:active {
 .main::-webkit-scrollbar { display: none; }
 
 .view { display: none; flex-direction: column; gap: 14px; }
-.view.active { display: flex; animation: fadeIn 0.25s cubic-bezier(0.4, 0, 0.2, 1); }
+.view.active { display: flex; animation: fadeIn 0.35s ease; }
 
 @keyframes fadeIn {
     from { opacity: 0; transform: translateY(8px); }
@@ -325,22 +360,18 @@ button:active {
 .card {
     background: var(--card);
     border-radius: var(--radius-large);
-    padding: 18px;
+    padding: 16px;
     border: 1px solid var(--card-border);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
 }
 
-/* BALANCE */
+/* BALANCE CARD */
 .balance-card {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 20px;
-    background: linear-gradient(135deg, var(--card) 0%, #1c1213 100%);
-    border-left: 4px solid var(--primary);
-}
-
-[data-theme="light"] .balance-card {
-    background: linear-gradient(135deg, #ffffff 0%, #fff2f3 100%);
+    background: linear-gradient(135deg, var(--card) 0%, var(--card-elevated) 100%);
 }
 
 .balance-title {
@@ -348,7 +379,7 @@ button:active {
     color: var(--muted);
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.04em;
     margin-bottom: 4px;
 }
 
@@ -356,27 +387,25 @@ button:active {
     font-size: 2.1rem;
     font-weight: 900;
     color: var(--text);
-    letter-spacing: -0.02em;
-    font-variant-numeric: tabular-nums;
 }
 
 .deposit-top-btn {
     background: var(--primary);
-    color: #ffffff;
-    padding: 11px 20px;
-    border-radius: 6px;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 20px;
     font-weight: 800;
     font-size: 0.85rem;
-    box-shadow: 0 4px 14px var(--glow-primary);
+    box-shadow: 0 4px 15px var(--glow-primary);
 }
 
-/* ACTIONS */
+/* GRID & ACTIONS */
 .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
 .action-btn {
     background: var(--card);
     border-radius: var(--radius-ios);
-    padding: 14px 16px;
+    padding: 14px;
     border: 1px solid var(--card-border);
     display: flex;
     flex-direction: column;
@@ -384,19 +413,15 @@ button:active {
     text-align: left;
 }
 
-.action-btn:hover {
-    border-color: var(--primary);
-}
-
 .action-btn .btn-title { font-size: 0.95rem; font-weight: 800; color: var(--text); }
-.action-btn span { font-size: 0.75rem; color: var(--muted); font-weight: 500; }
+.action-btn span { font-size: 0.75rem; color: var(--muted); }
 
 .history-bar-btn {
     width: 100%;
     background: var(--card);
     border: 1px solid var(--card-border);
     border-radius: var(--radius-ios);
-    padding: 14px 16px;
+    padding: 14px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -405,35 +430,31 @@ button:active {
     font-size: 0.9rem;
 }
 
-.history-bar-btn:hover {
-    border-color: var(--primary);
-}
-
-/* ASSETS */
+/* ASSET BAR */
 .asset-selector-title {
-    font-size: 0.75rem;
+    font-size: 0.8rem;
     color: var(--muted);
     font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.04em;
     margin-bottom: 8px;
     padding-left: 2px;
 }
 
 .asset-bar {
     display: flex;
-    gap: 6px;
+    gap: 8px;
     overflow-x: auto;
     padding-bottom: 6px;
 }
 .asset-bar::-webkit-scrollbar { display: none; }
 
 .asset-btn-item {
-    background: var(--card);
+    background: var(--alpha-2);
     border: 1px solid var(--card-border);
     color: var(--muted);
     padding: 8px 14px;
-    border-radius: 6px;
+    border-radius: 20px;
     font-size: 0.8rem;
     font-weight: 700;
     white-space: nowrap;
@@ -441,116 +462,217 @@ button:active {
 
 .asset-btn-item.active {
     background: var(--primary);
-    color: #ffffff;
-    border-color: var(--primary);
+    color: #fff;
+    border-color: var(--primary-bright);
+    box-shadow: 0 4px 12px var(--glow-primary);
 }
 
-/* CHART */
+/* CHART CONTAINER */
 .graph-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 14px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid var(--card-border);
+    margin-bottom: 12px;
 }
 
 .graph-asset-name { font-size: 0.95rem; font-weight: 800; color: var(--text); }
-.graph-live-ticker { font-size: 1.2rem; font-weight: 800; color: var(--primary); font-variant-numeric: tabular-nums; }
-.canvas-wrapper { width: 100%; height: 185px; position: relative; }
+.graph-live-ticker { font-size: 1.2rem; font-weight: 900; color: var(--primary-bright); font-variant-numeric: tabular-nums; }
+.canvas-wrapper { width: 100%; height: 160px; position: relative; }
 
-/* CIRCULAR DIGIT SYSTEM */
+/* REFERENCE-SITE STYLE DIGIT DISTRIBUTION CARD */
+.digit-distribution-card {
+    background: var(--card);
+    border-radius: var(--radius-large);
+    border: 1px solid var(--card-border);
+    padding: 16px;
+}
+
+.dist-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--card-border);
+    padding-bottom: 8px;
+}
+
+.dist-title-box {
+    display: flex;
+    flex-direction: column;
+}
+
+.dist-badge {
+    font-size: 0.65rem;
+    font-weight: 800;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.dist-main-title {
+    font-size: 0.95rem;
+    font-weight: 900;
+    color: var(--text);
+}
+
+.dist-ticker-box {
+    background: #001233;
+    color: #3b82f6;
+    font-weight: 900;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 1.1rem;
+}
+
+/* CIRCULAR DIGIT NODES */
 .digit-grid {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    gap: 10px;
+    gap: 8px;
     justify-items: center;
+    margin-bottom: 16px;
 }
 
 .digit-circle-card {
     width: 54px;
     height: 54px;
     border-radius: 50%;
-    background: var(--input-bg);
-    border: 2px solid var(--card-border);
+    background: var(--alpha-1);
+    border: 1px solid var(--card-border);
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: all 0.3s;
+    position: relative;
 }
 
 .digit-node {
-    font-size: 1.05rem;
+    font-size: 1rem;
     font-weight: 900;
     color: var(--text);
-    line-height: 1;
 }
 
 .digit-percentage {
-    font-size: 0.65rem;
+    font-size: 0.6rem;
     color: var(--muted);
     font-weight: 700;
-    margin-top: 3px;
+    margin-top: 2px;
 }
 
 .digit-circle-card.highest {
-    border-color: var(--success);
-    background: rgba(0, 167, 158, 0.12);
-    box-shadow: 0 0 12px rgba(0, 167, 158, 0.25);
+    border-color: #3b82f6;
+    background: rgba(59, 130, 246, 0.2);
+    box-shadow: 0 0 12px rgba(59, 130, 246, 0.4);
 }
-.digit-circle-card.highest .digit-percentage { color: var(--success); }
+.digit-circle-card.highest .digit-node { color: #60a5fa; }
+.digit-circle-card.highest .digit-percentage { color: #93c5fd; }
 
 .digit-circle-card.lowest {
-    border-color: var(--primary);
-    background: rgba(255, 68, 79, 0.12);
-    box-shadow: 0 0 12px rgba(255, 68, 79, 0.25);
+    border-color: var(--danger);
+    background: rgba(211, 47, 47, 0.15);
 }
-.digit-circle-card.lowest .digit-percentage { color: var(--primary); }
 
-/* AI ENGINE */
+/* PROBABILITY METERS (MATCHING REFERENCE PHOTO) */
+.prob-meter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.prob-meter-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.prob-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--text);
+}
+
+.prob-bar-track {
+    height: 8px;
+    width: 100%;
+    background: rgba(255,51,68,0.8);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+}
+
+.prob-bar-fill {
+    height: 100%;
+    background: #00e676;
+    width: 50%;
+    transition: width 0.5s ease;
+}
+
+/* FLOATING AI BADGE */
+.floating-ai-badge {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #800020, #b01538);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 0.9rem;
+    box-shadow: 0 4px 15px rgba(128,0,32,0.6);
+    z-index: 5;
+    border: 2px solid rgba(255,255,255,0.2);
+}
+
+/* TRADING ENGINE */
 .floating-ai { position: relative; }
 
 .ai-head {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 14px;
+    margin-bottom: 16px;
 }
 
-.ai-title { font-size: 1.05rem; font-weight: 800; color: var(--text); text-transform: uppercase; letter-spacing: 0.02em; }
+.ai-title { font-size: 1.1rem; font-weight: 800; color: var(--text); }
 
 .live-badge {
     display: flex;
     align-items: center;
     gap: 6px;
-    background: rgba(255, 68, 79, 0.14);
-    border: 1px solid rgba(255, 68, 79, 0.3);
-    color: var(--primary);
+    background: rgba(128, 0, 32, 0.2);
+    color: var(--primary-bright);
     padding: 4px 10px;
-    border-radius: 4px;
+    border-radius: 16px;
     font-size: 0.7rem;
     font-weight: 800;
     text-transform: uppercase;
+    border: 1px solid rgba(128, 0, 32, 0.4);
 }
 
 .dot {
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: var(--primary);
-    animation: pulse 1.5s infinite;
+    background: var(--primary-bright);
+    animation: pulse 1.6s infinite;
 }
 
 @keyframes pulse {
-    0% { box-shadow: 0 0 0 0 rgba(255, 68, 79, 0.7); }
-    100% { box-shadow: 0 0 0 8px rgba(255, 68, 79, 0); }
+    0% { box-shadow: 0 0 0 0 rgba(160, 18, 53, 0.6); }
+    100% { box-shadow: 0 0 0 8px rgba(160, 18, 53, 0); }
 }
 
 .signal-box {
-    background: var(--input-bg);
+    background: var(--card-elevated);
     border: 1px solid var(--card-border);
-    border-top: 2px solid var(--primary);
     border-radius: var(--radius-ios);
     padding: 18px;
     text-align: center;
@@ -561,12 +683,12 @@ button:active {
     color: var(--muted);
     font-size: 0.75rem;
     font-weight: 800;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.05em;
     margin-bottom: 6px;
 }
 
-.signal-main { font-size: 1.65rem; font-weight: 900; color: var(--text); letter-spacing: -0.02em; }
-.signal-sub { font-size: 0.8rem; color: var(--primary); margin-top: 5px; font-weight: 700; }
+.signal-main { font-size: 1.6rem; font-weight: 900; color: var(--text); }
+.signal-sub { font-size: 0.8rem; color: var(--primary-bright); margin-top: 4px; font-weight: 600; }
 
 .ai-inputs-grid {
     display: grid;
@@ -576,14 +698,10 @@ button:active {
 }
 
 .input-card {
-    background: var(--input-bg);
+    background: var(--alpha-2);
     border: 1px solid var(--card-border);
-    border-radius: var(--radius-ios);
+    border-radius: 12px;
     padding: 12px;
-}
-
-.input-card:focus-within {
-    border-color: var(--primary);
 }
 
 .input-card label {
@@ -592,8 +710,7 @@ button:active {
     color: var(--muted);
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
-    margin-bottom: 5px;
+    margin-bottom: 4px;
 }
 
 .input-card input, .input-card select {
@@ -613,22 +730,16 @@ button:active {
     border-radius: var(--radius-ios);
     background: var(--primary);
     color: #fff;
-    font-size: 0.95rem;
+    font-size: 1rem;
     font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
     margin-top: 8px;
     box-shadow: 0 6px 20px var(--glow-primary);
 }
 
-.master-btn:hover {
-    background: var(--primary-hover);
-}
-
 .master-btn.active {
     background: transparent;
-    color: var(--primary);
-    border: 2px solid var(--primary);
+    color: var(--danger);
+    border: 2px solid var(--danger);
     box-shadow: none;
 }
 
@@ -637,47 +748,46 @@ button:active {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: var(--input-bg);
-    border-radius: var(--radius-ios);
+    background: var(--alpha-1);
+    border-radius: 12px;
     border: 1px solid var(--card-border);
     padding: 14px;
     margin-bottom: 8px;
 }
 
 .tx-badge {
-    padding: 3px 8px;
-    border-radius: 4px;
-    font-size: 0.68rem;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 0.65rem;
     font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0.03em;
 }
-.tx-badge.completed { background: rgba(0, 167, 158, 0.15); color: var(--success); }
-.tx-badge.pending { background: rgba(255, 156, 19, 0.15); color: var(--warning); }
-.tx-badge.failed { background: rgba(255, 68, 79, 0.15); color: var(--danger); }
+.tx-badge.completed { background: rgba(0, 230, 118, 0.12); color: var(--success); }
+.tx-badge.pending { background: rgba(255, 179, 0, 0.12); color: var(--warning); }
+.tx-badge.failed { background: rgba(211, 47, 47, 0.12); color: var(--danger); }
 
 .profile { text-align: center; }
 .avatar {
-    width: 72px;
-    height: 72px;
+    width: 70px;
+    height: 70px;
     border-radius: 50%;
-    background: rgba(255, 68, 79, 0.12);
-    color: var(--primary);
-    margin: 8px auto 14px;
+    background: var(--primary);
+    color: #fff;
+    margin: 10px auto 14px;
     display: flex;
     justify-content: center;
     align-items: center;
     font-size: 1.8rem;
     font-weight: 900;
-    border: 2px solid var(--primary);
+    border: 2px solid var(--card-border);
 }
 .profile-name { font-size: 1.3rem; font-weight: 900; color: var(--text); }
-.profile-email { color: var(--muted); font-size: 0.85rem; margin-top: 3px; }
+.profile-email { color: var(--muted); font-size: 0.85rem; margin-top: 4px; }
 
 .profile-list {
     margin-top: 24px;
     text-align: left;
-    background: var(--input-bg);
+    background: var(--alpha-1);
     border-radius: var(--radius-ios);
     border: 1px solid var(--card-border);
 }
@@ -686,7 +796,7 @@ button:active {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 16px;
+    padding: 16px 14px;
     border-bottom: 1px solid var(--card-border);
     font-size: 0.9rem;
     font-weight: 600;
@@ -698,22 +808,22 @@ button:active {
     padding: 14px;
     border-radius: var(--radius-ios);
     background: transparent;
-    color: var(--primary);
-    border: 1px solid var(--primary);
-    font-weight: 800;
+    color: var(--danger);
+    border: 1px solid var(--danger);
+    font-weight: 700;
     margin-top: 24px;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
 }
 
-/* NAV BAR */
+/* BOTTOM NAVIGATION */
 .nav {
     position: absolute;
     bottom: 0; left: 0; right: 0;
     display: flex;
     justify-content: space-around;
-    padding: 10px 10px 20px;
+    padding: 12px 10px 24px;
     background: var(--nav-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     border-top: 1px solid var(--card-border);
     z-index: 100;
 }
@@ -729,17 +839,17 @@ button:active {
     transition: color 0.2s;
 }
 
-.nav-item.active { color: var(--primary); }
+.nav-item.active { color: var(--primary-bright); }
 .nav-icon { font-size: 1.3rem; }
-.nav-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; }
+.nav-label { font-size: 0.7rem; font-weight: 700; }
 
 /* MODALS & OVERLAYS */
 .overlay {
     position: absolute;
     inset: 0;
     background: var(--overlay-bg);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     display: none;
     justify-content: center;
     align-items: flex-end;
@@ -754,8 +864,8 @@ button:active {
     padding: 24px;
     max-height: 85vh;
     overflow-y: auto;
-    border-top: 2px solid var(--primary);
-    animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    border-top: 1px solid var(--card-border);
+    animation: slideUp 0.35s ease;
 }
 
 @keyframes slideUp {
@@ -771,39 +881,35 @@ button:active {
 }
 
 .modal-title { font-size: 1.2rem; font-weight: 900; color: var(--text); }
-.close { font-size: 1.7rem; color: var(--muted); cursor: pointer; line-height: 1; }
+.close { font-size: 1.6rem; color: var(--muted); cursor: pointer; line-height: 1; }
 
 .modal-group { margin-bottom: 16px; }
-.modal-group label { display: block; margin-bottom: 6px; font-size: 0.8rem; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+.modal-group label { display: block; margin-bottom: 6px; font-size: 0.8rem; color: var(--muted); font-weight: 700; }
 .modal-input {
     width: 100%;
     padding: 14px;
-    border-radius: var(--radius-ios);
+    border-radius: 10px;
     border: 1px solid var(--card-border);
-    background: var(--input-bg);
+    background: var(--alpha-2);
     color: var(--text);
     font-size: 0.95rem;
-}
-
-.modal-input:focus {
-    border-color: var(--primary);
 }
 
 .modal-btn {
     width: 100%;
     padding: 15px;
     border-radius: var(--radius-ios);
-    background: var(--primary);
-    color: #ffffff;
+    background: var(--text);
+    color: var(--bg);
     font-size: 0.95rem;
     font-weight: 800;
-    margin-top: 8px;
+    margin-top: 10px;
 }
 
 .invoice {
-    background: var(--input-bg);
+    background: var(--alpha-4);
     border: 1px solid var(--card-border);
-    border-radius: var(--radius-ios);
+    border-radius: 12px;
     padding: 16px;
     margin-bottom: 20px;
 }
@@ -813,14 +919,13 @@ button:active {
 .invoice-label { color: var(--muted); font-weight: 500; }
 .invoice-value { font-weight: 700; color: var(--text); }
 
-/* RE-ENGINEERED NOTIFICATION BAR SYSTEM (TOASTS) */
+/* NOTIFICATIONS / TOASTS */
 .toast-wrap {
     position: absolute;
     top: 20px; left: 50%;
     transform: translateX(-50%);
     z-index: 1000;
     width: 92%;
-    max-width: 420px;
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -829,34 +934,32 @@ button:active {
 
 .toast {
     background: var(--toast-bg);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(12px);
     color: var(--text);
     border: 1px solid var(--card-border);
     padding: 12px 16px;
-    border-radius: var(--radius-ios);
-    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
-    animation: toastIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border-radius: 14px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+    animation: toastIn 0.4s ease;
     display: flex;
     align-items: center;
     gap: 12px;
-    transition: all 0.25s ease;
 }
 
 @keyframes toastIn {
-    from { opacity: 0; transform: translateY(-20px) scale(0.96); }
+    from { opacity: 0; transform: translateY(-20px) scale(0.95); }
     to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .toast.toast-exit {
     opacity: 0;
-    transform: translateY(-14px) scale(0.92);
+    transform: translateY(-12px) scale(0.9);
 }
 
 .toast-icon-box {
-    width: 34px;
-    height: 34px;
-    border-radius: 6px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -864,61 +967,39 @@ button:active {
     flex-shrink: 0;
 }
 
-.toast-content {
-    flex: 1;
-    text-align: left;
-}
+.toast-content { flex: 1; text-align: left; }
+.toast-title { font-size: 0.85rem; font-weight: 800; color: var(--text); margin-bottom: 2px; }
+.toast-message { font-size: 0.75rem; color: var(--muted); }
 
-.toast-title {
-    font-size: 0.85rem;
-    font-weight: 800;
-    color: var(--text);
-    margin-bottom: 2px;
-}
-
-.toast-message {
-    font-size: 0.78rem;
-    color: var(--muted);
-    font-weight: 500;
-}
-
-.toast-tp {
-    border-left: 4px solid var(--success);
-}
-.toast-tp .toast-icon-box { background: rgba(0, 167, 158, 0.15); color: var(--success); }
+.toast-tp { border-left: 4px solid var(--success); }
+.toast-tp .toast-icon-box { background: rgba(0, 230, 118, 0.15); color: var(--success); }
 .toast-tp .toast-title { color: var(--success); }
 
-.toast-sl {
-    border-left: 4px solid var(--danger);
-}
-.toast-sl .toast-icon-box { background: rgba(255, 68, 79, 0.15); color: var(--danger); }
+.toast-sl { border-left: 4px solid var(--danger); }
+.toast-sl .toast-icon-box { background: rgba(211, 47, 47, 0.15); color: var(--danger); }
 .toast-sl .toast-title { color: var(--danger); }
 
-.toast-deposit {
-    border-left: 4px solid var(--info);
-}
-.toast-deposit .toast-icon-box { background: rgba(55, 124, 252, 0.15); color: var(--info); }
+.toast-deposit { border-left: 4px solid var(--info); }
+.toast-deposit .toast-icon-box { background: rgba(0, 176, 255, 0.15); color: var(--info); }
 
-.toast-withdraw {
-    border-left: 4px solid var(--warning);
-}
-.toast-withdraw .toast-icon-box { background: rgba(255, 156, 19, 0.15); color: var(--warning); }
+.toast-withdraw { border-left: 4px solid var(--warning); }
+.toast-withdraw .toast-icon-box { background: rgba(255, 179, 0, 0.15); color: var(--warning); }
 
 .congrats { text-align: center; padding: 30px 10px; }
 .congrats-icon { font-size: 3.5rem; margin-bottom: 16px; }
 
 .spinner {
-    width: 40px;
-    height: 40px;
-    border: 3px solid var(--alpha-6);
-    border-top: 3px solid var(--primary);
+    width: 38px;
+    height: 38px;
+    border: 4px solid var(--alpha-6);
+    border-top: 4px solid var(--primary-bright);
     border-radius: 50%;
-    animation: spin 0.8s linear infinite;
+    animation: spin 0.85s linear infinite;
 }
 
 @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
-/* --- BESTDERIV.COM DESKTOP TERMINAL LAYOUT --- */
+/* RESPONSIVE DESKTOP FIT */
 @media(min-width: 1024px) {
     html, body { padding: 0; background: var(--bg); overflow-y: auto; height: auto; min-height: 100vh; }
     
@@ -931,68 +1012,58 @@ button:active {
         box-shadow: none; 
         overflow: visible; 
     }
-    .header { 
-        padding: 12px 32px; 
-        position: sticky;
-        top: 0;
-        z-index: 200;
-    }
+    .header { padding: 16px 50px; }
     .main { 
-        max-width: 1440px; 
+        max-width: 1200px; 
         margin: 0 auto; 
         width: 100%; 
-        padding: 20px 32px 84px; 
+        padding: 30px 50px 100px; 
         overflow: visible; 
     }
     
-    /* 3-Column Deriv Trading Terminal Workspace */
     #home { 
         display: grid; 
-        grid-template-columns: 280px 1fr 370px; 
-        gap: 16px; 
+        grid-template-columns: 1fr 1fr; 
+        gap: 24px; 
         align-items: start; 
     }
     
-    /* Left Sidebar: Account, Wallet & Quick Ledger */
-    .balance-card { grid-column: 1 / 2; grid-row: 1; flex-direction: column; align-items: flex-start; gap: 14px; }
-    .balance-card .deposit-top-btn { width: 100%; text-align: center; }
-    #home > .grid { grid-column: 1 / 2; grid-row: 2; grid-template-columns: 1fr; }
-    .history-bar-btn { grid-column: 1 / 2; grid-row: 3; height: auto; margin: 0; }
-    
-    /* Center Column: Volatility Selector, Live Tick Chart & Digit Stats */
-    #home > div:nth-of-type(4) { grid-column: 2 / 3; grid-row: 1; } 
-    #home > .card:nth-of-type(5) { grid-column: 2 / 3; grid-row: 2; } 
-    #home > .card:nth-of-type(6) { grid-column: 2 / 3; grid-row: 3; } 
-    .canvas-wrapper { height: 260px; }
-
-    /* Right Sidebar: Bot / Manual / Bulk Execution Panel */
-    .floating-ai { grid-column: 3 / 4; grid-row: 1 / span 4; position: sticky; top: 74px; }
-
-    /* Secondary Views Centered Cleanly */
-    #ledger, #profile {
-        max-width: 820px;
-        margin: 0 auto;
-        width: 100%;
-    }
+    .balance-card { grid-column: 1 / -1; }
+    #home > .grid { grid-column: 1 / 2; }
+    .history-bar-btn { grid-column: 2 / 3; grid-row: 2; height: 100%; margin: 0; }
+    #home > div:nth-of-type(4) { grid-column: 1 / 2; grid-row: 3; } 
+    #home > .card:nth-of-type(5) { grid-column: 1 / 2; grid-row: 4; } 
+    #home > .digit-distribution-card { grid-column: 1 / 2; grid-row: 5; } 
+    .floating-ai { grid-column: 2 / 3; grid-row: 3 / span 3; }
 
     .auth { align-items: center; justify-content: center; }
-    .auth-top { position: absolute; top: 32px; left: 48px; right: 48px; margin: 0; }
-    .auth-card { width: 420px; margin: 0; }
+    .auth-top { position: absolute; top: 40px; left: 50px; right: 50px; margin: 0; }
+    .auth-card { width: 440px; margin: 0; }
 
-    .nav { position: fixed; bottom: 0; width: 100%; padding: 10px; justify-content: center; gap: 72px; }
+    .nav { position: fixed; bottom: 0; width: 100%; padding: 14px; justify-content: center; gap: 80px; }
     .nav-item { flex: none; flex-direction: row; gap: 10px; }
 
     .overlay { align-items: center; }
-    .modal { width: 480px; border-radius: var(--radius-large); margin: 0 auto; border: 1px solid var(--card-border); border-top: 3px solid var(--primary); }
+    .modal { width: 480px; border-radius: var(--radius-large); margin: 0 auto; }
 }
-/* --- END RESPONSIVE CSS --- */
-
 </style>
 </head>
 
 <body>
 
 <div class="device">
+
+    <!-- TOP APP NAVIGATION BAR (MATCHING REFERENCE SITE UI) -->
+    <div class="app-top-bar">
+        <div class="top-nav-pills">
+            <div class="nav-pill active">📊 Dashboard</div>
+            <div class="nav-pill">⚙️ Bot Builder</div>
+            <div class="nav-pill">🎁 Free Bots</div>
+        </div>
+        <div class="user-balance-badge" id="top-bal-badge">
+            <span id="account-flag-icon">🇺🇸</span> <span id="top-balance-val">0.00 USD</span>
+        </div>
+    </div>
 
     <div class="overlay" id="verify-overlay" style="z-index: 10000; align-items: center;">
         <div style="text-align: center;">
@@ -1009,7 +1080,7 @@ button:active {
                 <div class="modal-title" id="bulk-popup-title">Bulk Trade Session Report</div>
                 <div class="close" onclick="closeBulkPopupModal()">×</div>
             </div>
-            <div id="bulk-popup-content" style="background: var(--alpha-2); border: 1px solid var(--card-border); border-radius: 8px; padding: 18px; margin-bottom: 20px; text-align: left;">
+            <div id="bulk-popup-content" style="background: var(--alpha-2); border: 1px solid var(--card-border); border-radius: 14px; padding: 18px; margin-bottom: 20px; text-align: left;">
                 <!-- Filled dynamically -->
             </div>
             <button class="modal-btn" style="background: var(--primary); color: white;" onclick="closeBulkPopupModal()">Acknowledge</button>
@@ -1060,8 +1131,7 @@ button:active {
             <button class="auth-btn" id="auth-btn" onclick="handleAuth()">Log In</button>
 
             <div class="auth-divider">OR</div>
-            <button class="auth-btn" id="deriv-login-btn" style="background: #ff444f; color: white; box-shadow: 0 6px 20px rgba(255, 68, 79, 0.3);" onclick="derivLogin()">Authenticate via Deriv</button>
-            
+            <button class="auth-btn" id="deriv-login-btn" style="background: var(--primary); color: white; box-shadow: 0 8px 24px var(--glow-primary);" onclick="derivLogin()">Authenticate via Deriv</button>
         </div>
     </div>
 
@@ -1106,7 +1176,7 @@ button:active {
 
             <button class="history-bar-btn" onclick="openHistory()">
                 <span>Transaction History</span>
-                <span style="color:var(--primary); font-size:1.2rem;">›</span>
+                <span style="color:var(--muted); font-size:1.1rem;">›</span>
             </button>
 
             <div>
@@ -1124,9 +1194,54 @@ button:active {
                 </div>
             </div>
 
-            <div class="card">
-                <div class="asset-selector-title">Last Digit Stats (0 - 9)</div>
+            <!-- REFERENCE SITE STYLE DIGIT DISTRIBUTION SECTION -->
+            <div class="digit-distribution-card" style="position: relative;">
+                <div class="dist-header">
+                    <div class="dist-title-box">
+                        <span class="dist-badge">LIVE ANALYSIS</span>
+                        <span class="dist-main-title">Digit Distribution</span>
+                    </div>
+                    <div class="dist-ticker-box" id="dist-live-price">4559.02</div>
+                </div>
+
+                <div class="asset-selector-title" style="margin-bottom: 10px;">Selected Market: <span id="dist-selected-market-name" style="color:var(--text);">Volatility 75 (1s) Index</span></div>
+
                 <div class="digit-grid" id="digit-grid-nodes"></div>
+
+                <!-- Probability Meters (Matches Reference Photo) -->
+                <div class="prob-meter-group">
+                    <div class="prob-meter-item">
+                        <div class="prob-labels">
+                            <span style="color:#00e676;">EVEN 50.0%</span>
+                            <span style="color:#ff5252;">ODD 50.0%</span>
+                        </div>
+                        <div class="prob-bar-track">
+                            <div class="prob-bar-fill" id="bar-even-fill" style="width: 50%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="prob-meter-item">
+                        <div class="prob-labels">
+                            <span style="color:#00e676;">RISE 52.5%</span>
+                            <span style="color:#ff5252;">FALL 47.5%</span>
+                        </div>
+                        <div class="prob-bar-track">
+                            <div class="prob-bar-fill" id="bar-rise-fill" style="width: 52.5%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="prob-meter-item">
+                        <div class="prob-labels">
+                            <span style="color:#00e676;">OVER 4 80.0%</span>
+                            <span style="color:#ff5252;">UNDER 4 20.0%</span>
+                        </div>
+                        <div class="prob-bar-track">
+                            <div class="prob-bar-fill" id="bar-over-fill" style="width: 80%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="floating-ai-badge">AI</div>
             </div>
 
             <div class="card floating-ai">
@@ -1135,8 +1250,8 @@ button:active {
                     <div class="live-badge" id="live-indicator"><div class="dot"></div>Live</div>
                 </div>
 
-                <div class="auth-tabs" style="margin-bottom: 16px; padding: 3px; border: 1px solid var(--card-border); display: grid; grid-template-columns: repeat(3, 1fr);">
-                    <button class="auth-tab active" id="mode-ai-tab" onclick="switchTradeMode('ai')">AI Bot</button>
+                <div class="auth-tabs" style="margin-bottom: 16px; padding: 4px; border: 1px solid var(--card-border); display: grid; grid-template-columns: repeat(3, 1fr);">
+                    <button class="auth-tab active" id="mode-ai-tab" onclick="switchTradeMode('ai')">AI BOT PRO</button>
                     <button class="auth-tab" id="mode-manual-tab" onclick="switchTradeMode('manual')">Manual</button>
                     <button class="auth-tab" id="mode-bulk-tab" onclick="switchTradeMode('bulk')">Bulk Trader</button>
                 </div>
@@ -1148,14 +1263,13 @@ button:active {
                 </div>
 
                 <div class="input-card" style="margin-bottom:10px;">
-                    <label>Stake ($) <span style="text-transform:none; font-size:0.7rem; color:var(--primary); margin-left:4px;">(Minimum stake 0.35)</span></label>
+                    <label>Stake ($) <span style="text-transform:none; font-size:0.68rem; color:var(--primary-bright); margin-left:4px;">(Minimum stake 0.35)</span></label>
                     <input type="number" id="inp-stake" value="10" min="0.35" step="0.01">
                 </div>
 
                 <div class="input-card" style="margin-bottom:10px;">
                     <label>Strategy / Market Type</label>
-                    <select id="inp-market" onchange="toggleDigitBox()">
-                        </select>
+                    <select id="inp-market" onchange="toggleDigitBox()"></select>
                 </div>
 
                 <div class="input-card" id="digit-box" style="margin-bottom:10px;">
@@ -1178,23 +1292,23 @@ button:active {
                     <input type="number" id="inp-multi" value="2.1" step="0.1">
                 </div>
                 
-                <button class="master-btn" id="engine-btn" onclick="toggleBot()">Start Trading Bot</button>
+                <button class="master-btn" id="engine-btn" onclick="toggleBot()">Start AI BOT PRO</button>
                 <button class="master-btn" id="manual-btn" style="display:none;" onclick="placeManualTrade()">Place Trade</button>
-                <button class="master-btn" id="bulk-btn" style="display:none; background: var(--warning); color: #000; box-shadow: 0 6px 20px rgba(255, 156, 19, 0.3);" onclick="toggleBulkTrader()">Start Bulk Trader</button>
+                <button class="master-btn" id="bulk-btn" style="display:none; background: var(--warning); color: #000; box-shadow: 0 6px 20px rgba(255, 179, 0, 0.3);" onclick="toggleBulkTrader()">Start Bulk Trader</button>
             </div>
         </div>
 
         <div class="view" id="ledger">
             <div class="card">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
                     <div>
-                        <div style="font-size:1.15rem; font-weight:800; color:var(--text);">Trading History</div>
+                        <div style="font-size:1.1rem; font-weight:800; color:var(--text);">Trading History</div>
                         <div id="pnl" style="font-size:0.85rem; color:var(--muted); margin-top:4px; font-weight: 700;">Total Profit: $0.00</div>
                     </div>
-                    <button style="padding:8px 14px; border-radius:6px; background:rgba(255,68,79,0.14); color:var(--danger); font-size:0.8rem; font-weight:700;" onclick="clearLedger()">Clear Logs</button>
+                    <button style="padding:6px 12px; border-radius:8px; background:rgba(211,47,47,0.15); color:var(--danger); font-size:0.8rem; font-weight:700;" onclick="clearLedger()">Clear Logs</button>
                 </div>
                 <div id="ledger-list">
-                    <div style="text-align:center; padding:40px 0; color:var(--muted); font-size:0.9rem;">No trades taken yet.</div>
+                    <div style="text-align:center; padding:30px 0; color:var(--muted); font-size:0.85rem;">No trades taken yet.</div>
                 </div>
             </div>
         </div>
@@ -1206,13 +1320,13 @@ button:active {
                 <div class="profile-email" id="profile-email">Loading...</div>
                 
                 <div class="profile-list">
-                    <div class="profile-item"><span style="color:var(--text);">Security</span><span style="color:var(--primary); font-weight:700;">Secure SSL</span></div>
+                    <div class="profile-item"><span style="color:var(--text);">Security</span><span style="color:var(--primary-bright); font-weight:700;">Secure SSL</span></div>
                     <div class="profile-item"><span style="color:var(--text);">Account ID</span><span style="color:var(--text);">MEGAWAVE-9384</span></div>
                     <div class="profile-item"><span style="color:var(--text);">Account Status</span><span style="color:var(--success); font-weight:700;">Active</span></div>
                     <div class="profile-item"><span style="color:var(--text);">Help & Support</span><a href="https://t.me/megawavesupport" target="_blank" style="color:var(--info); font-weight:700; text-decoration:none;">Contact Us</a></div>
                     <div class="profile-item">
                         <span style="color:var(--text);">Community Channel</span>
-                        <a href="https://t.me/megawavetrading" target="_blank" style="color:var(--primary); font-weight:700; text-decoration:none;">Join Megawave</a>
+                        <a href="https://t.me/megawavetrading" target="_blank" style="color:var(--primary-bright); font-weight:700; text-decoration:none;">Join Megawave Trading</a>
                     </div>
                 </div>
                 <button class="logout" onclick="logout()">Log Out</button>
@@ -1242,12 +1356,12 @@ button:active {
                 <div class="modal-title">Deposit / Withdrawal History</div>
                 <div class="close" onclick="closeHistory()">×</div>
             </div>
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
                 <div style="font-size:0.85rem; color:var(--muted); font-weight: 600;">Your Transactions</div>
-                <button style="padding:8px 14px; border-radius:6px; background:rgba(255,68,79,0.14); color:var(--danger); font-size:0.8rem; font-weight:700;" onclick="clearTransactions()">Clear History</button>
+                <button style="padding:6px 12px; border-radius:8px; background:rgba(211,47,47,0.15); color:var(--danger); font-size:0.8rem; font-weight:700;" onclick="clearTransactions()">Clear History</button>
             </div>
             <div id="transaction-list">
-                <div style="text-align:center; padding:40px 0; color:var(--muted); font-size:0.9rem;">No transactions found.</div>
+                <div style="text-align:center; padding:30px 0; color:var(--muted); font-size:0.85rem;">No transactions found.</div>
             </div>
         </div>
     </div>
@@ -1286,20 +1400,20 @@ button:active {
                 </div>
 
                 <div id="form-crypto-deposit" style="display:none;">
-                    <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 15px; line-height: 1.4;">Send funds to your unique, account-specific deposit addresses below.</p>
+                    <p style="font-size: 0.8rem; color: var(--muted); margin-bottom: 12px; line-height: 1.4;">Send funds to your unique, account-specific deposit addresses below.</p>
                     
                     <div class="modal-group" style="margin-bottom: 10px;">
                         <label>USDT (BNB Smart Chain)</label>
                         <div style="display:flex; gap:8px;">
-                            <input type="text" class="modal-input" id="usdt-dep-addr" value="0x32a5a9d9b0d7C05AC6bA547764011a9115bD4df5" readonly style="font-size: 0.85rem;">
+                            <input type="text" class="modal-input" id="usdt-dep-addr" value="0x32a5a9d9b0d7C05AC6bA547764011a9115bD4df5" readonly style="font-size: 0.8rem;">
                             <button class="asset-btn-item" onclick="navigator.clipboard.writeText('0x32a5a9d9b0d7C05AC6bA547764011a9115bD4df5'); alert('Copied!');" style="margin:0;">Copy</button>
                         </div>
                     </div>
 
-                    <div class="modal-group" style="margin-bottom: 15px;">
+                    <div class="modal-group" style="margin-bottom: 12px;">
                         <label>Bitcoin (BTC)</label>
                         <div style="display:flex; gap:8px;">
-                            <input type="text" class="modal-input" id="btc-dep-addr" value="bc1qy9945ly2rw72ta9fvr6mn80j5vnp5hn7h63zus" readonly style="font-size: 0.85rem;">
+                            <input type="text" class="modal-input" id="btc-dep-addr" value="bc1qy9945ly2rw72ta9fvr6mn80j5vnp5hn7h63zus" readonly style="font-size: 0.8rem;">
                             <button class="asset-btn-item" onclick="navigator.clipboard.writeText('bc1qy9945ly2rw72ta9fvr6mn80j5vnp5hn7h63zus'); alert('Copied!');" style="margin:0;">Copy</button>
                         </div>
                     </div>
@@ -1322,7 +1436,7 @@ button:active {
                         <button type="button" class="asset-btn-item" onclick="document.getElementById('pay-amount').value=100">$100</button>
                         <button type="button" class="asset-btn-item" onclick="document.getElementById('pay-amount').value=250">$250</button>
                     </div>
-                    <input type="number" class="modal-input" id="pay-amount" placeholder="Minimum $20" style="box-shadow: 0 0 12px rgba(255, 68, 79, 0.25); border-color: rgba(255, 68, 79, 0.5);">
+                    <input type="number" class="modal-input" id="pay-amount" placeholder="Minimum $20" style="box-shadow: 0 0 10px var(--glow-primary); border-color: var(--primary-bright);">
                 </div>
                 
                 <button class="modal-btn" style="background:var(--primary); color:#fff;" onclick="proceedInvoice()">Continue</button>
@@ -1338,9 +1452,9 @@ button:active {
                 <button class="modal-btn" style="background:var(--success); color:white;" onclick="executeExternalPayment()">Pay Now</button>
             </div>
 
-            <div id="step3" style="display:none; text-align:center; padding: 30px 0;">
-                <h4 style="margin-bottom:8px; color:var(--text); font-size:1.2rem;">Connecting to Gateway...</h4>
-                <p style="font-size:0.9rem; color:var(--muted); margin-bottom:20px;">Please wait while we process your request.</p>
+            <div id="step3" style="display:none; text-align:center; padding: 24px 0;">
+                <h4 style="margin-bottom:8px; color:var(--text); font-size:1.1rem;">Connecting to Gateway...</h4>
+                <p style="font-size:0.85rem; color:var(--muted); margin-bottom:16px;">Please wait while we process your request.</p>
                 <div class="spinner" style="margin: 0 auto;"></div>
             </div>
         </div>
@@ -1350,7 +1464,7 @@ button:active {
         <div class="modal congrats">
             <div class="congrats-icon">✅</div>
             <h2 id="congrats-title" style="margin-bottom:8px; color:var(--text); font-weight:800;">Success</h2>
-            <p id="congrats-message" style="color:var(--muted); font-size:1rem; margin-bottom:24px;">Action completed successfully.</p>
+            <p id="congrats-message" style="color:var(--muted); font-size:0.95rem; margin-bottom:20px;">Action completed successfully.</p>
             <button class="modal-btn" onclick="closeCongrats()">Close</button>
         </div>
     </div>
@@ -1389,7 +1503,6 @@ async function derivLogin() {
     const state = generateRandomString(32);
     const codeVerifier = generateRandomString(64);
     
-    // We use sessionStorage for better security against CSRF attacks
     sessionStorage.setItem('oauth_state', state);
     sessionStorage.setItem('oauth_code_verifier', codeVerifier);
     
@@ -1427,7 +1540,6 @@ async function exchangeDerivCodeForToken(code, verifier) {
             console.log("Success! Deriv Access Token acquired.");
             localStorage.setItem('deriv_token', data.access_token);
             
-            // Clear temporary security codes
             sessionStorage.removeItem('oauth_code_verifier');
             sessionStorage.removeItem('oauth_state');
             
@@ -1459,7 +1571,6 @@ function toggleTheme() {
     }
 }
 
-// Default to Deriv Red & Black dark theme unless explicitly switched to light
 if(localStorage.getItem('theme') === 'light') {
     document.documentElement.setAttribute('data-theme', 'light');
 } else {
@@ -1467,8 +1578,8 @@ if(localStorage.getItem('theme') === 'light') {
 }
 // --- THEME TOGGLE ENGINE END ---
 
-const SUPABASE_URL = "https://hsovbnxatorocibfgrhc.supabase.co";
-const SUPABASE_KEY = "sb_publishable_G0-dlq60ymmGhCLj1xKsOg_3MNY9ArP";
+const SUPABASE_URL = "https://lrikfzhdzdfuhwcjldro.supabase.co";
+const SUPABASE_KEY = "sb_publishable_N37snPM8hHKK4ODaOoIb0w_tfzp_fot";
 
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
@@ -1507,16 +1618,15 @@ const assetChartSettings = {
     'Volatility 50 Index': { base: 41250.30, variance: 2.90 },
     'Volatility 50 (1s)': { base: 1105.80, variance: 4.50 },
     'Volatility 75 Index': { base: 284950.40, variance: 9.80 },
-    'Volatility 75 (1s)': { base: 5460.20, variance: 18.20 },
+    'Volatility 75 (1s)': { base: 4559.02, variance: 18.20 },
     'Volatility 100 Index': { base: 791450.90, variance: 25.40 },
     'Volatility 100 (1s)': { base: 12890.50, variance: 45.00 }
 };
 
-let activeGraphAsset = 'Volatility 10 Index';
+let activeGraphAsset = 'Volatility 75 (1s)';
 let chartEngineInstance = null;
 let graphTickerPulseLoop = null;
 
-// Global tracker for smooth realistic digit transitions
 let currentDigitValues = Array(10).fill(10.0);
 
 function notify({ variant = 'tp', title = 'Notification', message = '' }) {
@@ -1580,6 +1690,7 @@ function buildMarketDashboardComponents() {
 function selectActiveAssetWorkspace(assetName, indexId) {
     activeGraphAsset = assetName;
     document.getElementById("selected-asset-label").innerText = assetName;
+    document.getElementById("dist-selected-market-name").innerText = assetName;
     
     document.querySelectorAll(".asset-btn-item").forEach(btn => btn.classList.remove("active"));
     const targetBtn = document.getElementById(`v-btn-${indexId}`);
@@ -1608,22 +1719,20 @@ function initializeChartContext() {
     }
 
     document.getElementById("graph-ticker-price").innerText = seedPrice.toFixed(2);
+    document.getElementById("dist-live-price").innerText = seedPrice.toFixed(2);
 
-    // Deriv Red line chart styling
     chartEngineInstance = new Chart(ctx, {
         type: 'line',
         data: {
             labels: labels,
             datasets: [{
                 data: historicalTicks,
-                borderColor: '#ff444f',
-                backgroundColor: 'rgba(255, 68, 79, 0.08)',
+                borderColor: '#800020',
                 borderWidth: 2,
-                pointRadius: 2,
-                pointBackgroundColor: '#ff444f',
-                pointHoverRadius: 4,
-                tension: 0.25,
-                fill: true
+                pointRadius: 0,
+                pointHoverRadius: 0,
+                tension: 0.3,
+                fill: false
             }]
         },
         options: {
@@ -1633,9 +1742,9 @@ function initializeChartContext() {
             scales: {
                 x: { display: false },
                 y: {
-                    grid: { color: 'rgba(255, 255, 255, 0.05)', drawTicks: false },
+                    grid: { color: 'rgba(255, 255, 255, 0.03)', drawTicks: false },
                     border: { display: false },
-                    ticks: { color: '#999999', font: { size: 10 }, maxTicksLimit: 4 }
+                    ticks: { color: '#8c9ba5', font: { size: 10 }, maxTicksLimit: 4 }
                 }
             },
             animation: { duration: 150 }
@@ -1664,24 +1773,25 @@ function startGlobalGraphPumpLoop() {
         chartEngineInstance.update('none');
 
         const labelTickerNode = document.getElementById("graph-ticker-price");
+        const distTickerNode = document.getElementById("dist-live-price");
         if(labelTickerNode) {
             labelTickerNode.innerText = currentTickValue.toFixed(2);
             labelTickerNode.style.color = shiftDelta >= 0 ? "var(--success)" : "var(--danger)";
         }
+        if(distTickerNode) {
+            distTickerNode.innerText = currentTickValue.toFixed(2);
+        }
 
-        // Ensuring realism by updating percentages continuously on each tick
         refreshDigitMetrics();
     }, 1000);
 }
 
 function refreshDigitMetrics() {
-    // Shifting global values for a realistic continued movement rather than resetting to 10
     for (let i = 0; i < 30; i++) {
         let idx1 = Math.floor(Math.random() * 10);
         let idx2 = Math.floor(Math.random() * 10);
         if (idx1 !== idx2) {
             let shift = Math.random() * 0.8; 
-            // Capped at 13.0, floored at 1.0 to ensure a dynamic spread while strictly adhering to rules
             if (currentDigitValues[idx1] + shift <= 13.0 && currentDigitValues[idx2] - shift >= 1.0) { 
                 currentDigitValues[idx1] += shift;
                 currentDigitValues[idx2] -= shift;
@@ -1689,11 +1799,9 @@ function refreshDigitMetrics() {
         }
     }
 
-    // Fix tiny floating point precision issues maintaining exact 100% sum
     let sum = currentDigitValues.reduce((a,b) => a+b, 0);
     let diff = 100.0 - sum;
     
-    // Safely distribute the residual difference across the digits without breaking the 13.0% cap
     if (Math.abs(diff) > 0.0001) {
         for(let i = 0; i < 10; i++) {
             if (diff > 0 && currentDigitValues[i] + diff <= 13.0) {
@@ -1722,6 +1830,15 @@ function refreshDigitMetrics() {
             else if (Math.abs(value - minVal) < 0.01) cardNode.classList.add('lowest');
         }
     }
+
+    // Dynamic bar fill updates (matching photo UI)
+    const evenVal = 45 + Math.random()*10;
+    const riseVal = 45 + Math.random()*12;
+    const overVal = 70 + Math.random()*15;
+
+    document.getElementById("bar-even-fill").style.width = `${evenVal.toFixed(1)}%`;
+    document.getElementById("bar-rise-fill").style.width = `${riseVal.toFixed(1)}%`;
+    document.getElementById("bar-over-fill").style.width = `${overVal.toFixed(1)}%`;
 }
 
 async function fetchSupabaseBalance(userId) {
@@ -1753,6 +1870,57 @@ async function saveSupabaseBalance() {
             .upsert({ id: session.user.id, real_balance: realBalance });
     } catch (err) {
         console.error("Cloud sync error:", err.message);
+    }
+}
+
+async function syncProfileToSupabase(user, fullName) {
+    try {
+        await supabaseClient
+            .from('profiles')
+            .upsert({
+                id: user.id,
+                email: user.email,
+                full_name: fullName || user.user_metadata?.full_name || 'Megawave Trader'
+            });
+    } catch (err) {
+        console.error("Profile sync error:", err.message);
+    }
+}
+
+async function fetchSupabaseTrades(userId) {
+    try {
+        const { data, error } = await supabaseClient
+            .from('trades')
+            .select('*')
+            .eq('user_id', userId)
+            .order('created_at', { ascending: false })
+            .limit(50);
+
+        if (error) throw error;
+        if (data && data.length > 0) {
+            const list = document.getElementById("ledger-list");
+            list.innerHTML = "";
+            totalPnL = 0;
+
+            data.forEach(trade => {
+                const profit = parseFloat(trade.profit);
+                const stake = parseFloat(trade.stake);
+                totalPnL += profit;
+
+                const row = document.createElement("div");
+                row.className = "ledger-row";
+                row.innerHTML = `
+                <div>
+                    <div style="font-weight:800; font-size:0.9rem; margin-bottom:4px; color:var(--text);">${trade.asset}</div>
+                    <div style="font-size:0.75rem; color:var(--muted); font-weight:600;">${trade.market} | ${trade.signal} | Stake: $${stake.toFixed(2)}</div>
+                </div>
+                <div style="font-weight:900; font-size:1rem; color:${profit>=0?'var(--success)':'var(--text)'};">${profit>=0?'+':''}$${profit.toFixed(2)}</div>`;
+                list.appendChild(row);
+            });
+            updatePnL();
+        }
+    } catch (err) {
+        console.error("Trades fetch error:", err.message);
     }
 }
 
@@ -1797,7 +1965,7 @@ async function migratePendingCrypto(userId) {
     }
 }
 
-function addTransactionRecord(userId, tx) {
+async function addTransactionRecord(userId, tx) {
     if (currentUserEmail === "joseeruitha@gmail.com") {
         tx.status = 'completed';
     }
@@ -1805,14 +1973,55 @@ function addTransactionRecord(userId, tx) {
     txs.unshift(tx);
     localStorage.setItem(`txs_${userId}`, JSON.stringify(txs));
     renderTransactions(userId);
+
+    // Save transaction record to Supabase
+    try {
+        await supabaseClient
+            .from('transactions')
+            .insert({
+                user_id: userId,
+                type: tx.type,
+                method: tx.method,
+                amount: parseFloat(tx.amount),
+                status: tx.status,
+                details: tx.details || ''
+            });
+    } catch (err) {
+        console.error("Transaction DB save error:", err.message);
+    }
 }
 
-function renderTransactions(userId) {
+async function renderTransactions(userId) {
     const list = document.getElementById("transaction-list");
     if (!list) return;
+
     let txs = JSON.parse(localStorage.getItem(`txs_${userId}`)) || [];
+
+    // Fetch latest transactions from Supabase
+    try {
+        const { data, error } = await supabaseClient
+            .from('transactions')
+            .select('*')
+            .eq('user_id', userId)
+            .order('created_at', { ascending: false });
+
+        if (!error && data && data.length > 0) {
+            txs = data.map(item => ({
+                id: item.id,
+                type: item.type,
+                amount: item.amount,
+                method: item.method,
+                status: item.status,
+                date: new Date(item.created_at).toLocaleString()
+            }));
+            localStorage.setItem(`txs_${userId}`, JSON.stringify(txs));
+        }
+    } catch (err) {
+        console.error("Transaction DB fetch error:", err.message);
+    }
+
     if(txs.length === 0) {
-        list.innerHTML = `<div style="text-align:center;padding:40px 0;color:var(--muted);font-size:0.9rem;">No transactions found.</div>`;
+        list.innerHTML = `<div style="text-align:center;padding:30px 0;color:var(--muted);font-size:0.85rem;">No transactions found.</div>`;
         return;
     }
     list.innerHTML = "";
@@ -1831,11 +2040,11 @@ function renderTransactions(userId) {
 
         row.innerHTML = `
         <div>
-            <div style="font-weight:800;margin-bottom:4px; font-size:0.95rem; color:var(--text);">${tx.type.toUpperCase()} - ${tx.method}</div>
-            <div style="font-size:0.75rem;color:var(--muted); font-weight:600;">${tx.date}</div>
+            <div style="font-weight:800;margin-bottom:4px; font-size:0.9rem; color:var(--text);">${tx.type.toUpperCase()} - ${tx.method}</div>
+            <div style="font-size:0.72rem;color:var(--muted); font-weight:600;">${tx.date}</div>
         </div>
         <div style="text-align:right;">
-            <div style="font-weight:800; font-size:1.05rem; color:${tx.type==='deposit'?'var(--success)':'var(--text)'}; margin-bottom:6px;">${tx.type==='deposit'?'+':'-'}$${parseFloat(tx.amount).toFixed(2)}</div>
+            <div style="font-weight:800; font-size:1rem; color:${tx.type==='deposit'?'var(--success)':'var(--text)'}; margin-bottom:4px;">${tx.type==='deposit'?'+':'-'}$${parseFloat(tx.amount).toFixed(2)}</div>
             <span class="tx-badge ${tx.status}">${displayStatus}</span>
         </div>`;
         list.appendChild(row);
@@ -1846,6 +2055,14 @@ async function clearTransactions() {
     const { data: { session } } = await supabaseClient.auth.getSession();
     if(session?.user) {
         localStorage.removeItem(`txs_${session.user.id}`);
+        try {
+            await supabaseClient
+                .from('transactions')
+                .delete()
+                .eq('user_id', session.user.id);
+        } catch (err) {
+            console.error("Clear transactions error:", err.message);
+        }
         renderTransactions(session.user.id);
     }
 }
@@ -1918,8 +2135,9 @@ window.addEventListener("load", async () => {
             document.getElementById("avatar-initial").innerText = fname.charAt(0).toUpperCase();
         }
         
-        renderTransactions(session.user.id);
         await fetchSupabaseBalance(session.user.id);
+        await renderTransactions(session.user.id);
+        await fetchSupabaseTrades(session.user.id);
         await migratePendingCrypto(session.user.id);
         
         if (statusParam === 'success') {
@@ -1954,7 +2172,7 @@ window.addEventListener("load", async () => {
                             return t;
                         });
                         localStorage.setItem(`txs_${session.user.id}`, JSON.stringify(txs));
-                        renderTransactions(session.user.id);
+                        await renderTransactions(session.user.id);
 
                         notify({
                             variant: 'deposit',
@@ -1990,7 +2208,7 @@ window.addEventListener("load", async () => {
                 return t;
             });
             localStorage.setItem(`txs_${session.user.id}`, JSON.stringify(txs));
-            renderTransactions(session.user.id);
+            await renderTransactions(session.user.id);
             
             localStorage.removeItem('last_invoice_id');
             notify({ variant: 'sl', title: 'Payment Failed', message: 'Your deposit transaction was not completed.' });
@@ -2055,13 +2273,16 @@ async function handleAuth(){
         
         if (user) {
             currentUserEmail = user.email ? user.email.toLowerCase() : "";
+            await syncProfileToSupabase(user, fullName);
+
             const cachedBal = localStorage.getItem(`bal_${user.id}`);
             if (cachedBal) {
                 realBalance = parseFloat(cachedBal);
                 updateBalance();
             }
-            renderTransactions(user.id);
             await fetchSupabaseBalance(user.id);
+            await renderTransactions(user.id);
+            await fetchSupabaseTrades(user.id);
             await migratePendingCrypto(user.id);
         }
 
@@ -2090,7 +2311,7 @@ function logout(){
     authBtn.innerText = authMode === "signup" ? "Register Account" : "Log In";
     document.getElementById("login-pass").value = "";
     document.getElementById("signup-pass-confirm").value = "";
-    document.getElementById("transaction-list").innerHTML = `<div style="text-align:center;padding:40px 0;color:var(--muted);font-size:0.9rem;">No transactions found.</div>`;
+    document.getElementById("transaction-list").innerHTML = `<div style="text-align:center;padding:30px 0;color:var(--muted);font-size:0.85rem;">No transactions found.</div>`;
     
     localStorage.removeItem('deriv_token');
     
@@ -2104,7 +2325,14 @@ function switchAccount(){
 
 function updateBalance(){
     const bal = isReal ? realBalance : demoBalance;
-    document.getElementById("balance").innerText = `$${bal.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}`;
+    const formatted = `${bal.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}`;
+    document.getElementById("balance").innerText = `$${formatted}`;
+    document.getElementById("top-balance-val").innerText = `${formatted} USD`;
+    
+    const flagIconElement = document.getElementById("account-flag-icon");
+    if (flagIconElement) {
+        flagIconElement.innerText = isReal ? "🇺🇸" : "🧪";
+    }
 }
 
 function switchTab(id, el){
@@ -2255,16 +2483,21 @@ async function proceedInvoice(){
     if(paymentType==="withdraw"){
         if(amount > realBalance){ alert('Insufficient funds for withdrawal.'); return; }
 
+        let withdrawDetails = "";
         if (method === "mpesa") {
             const name = document.getElementById("pay-name").value.trim();
             const phone = document.getElementById("pay-phone").value.trim();
             if(!name || !phone) { alert('Fill in your mobile wallet configurations.'); return; }
+            withdrawDetails = `${name} (${phone})`;
         } else if (method === "crypto") {
             const address = document.getElementById("usdt-address").value.trim();
+            const net = document.getElementById("usdt-network").value;
             if(!address) { alert('Crypto ledger requires destination wallet.'); return; }
+            withdrawDetails = `${net.toUpperCase()}: ${address}`;
         } else if (method === "binance") {
             const payId = document.getElementById("binance-id").value.trim();
             if(!payId) { alert('Enter your Binance identifier.'); return; }
+            withdrawDetails = `Binance ID: ${payId}`;
         }
 
         realBalance -= amount;
@@ -2277,12 +2510,13 @@ async function proceedInvoice(){
             const isJose = currentUserEmail === "joseeruitha@gmail.com";
             const txId = Date.now().toString();
             
-            addTransactionRecord(session.user.id, {
+            await addTransactionRecord(session.user.id, {
                 id: txId,
                 type: 'withdrawal',
                 amount: amount,
                 method: method.toUpperCase(),
                 status: isJose ? 'completed' : 'pending',
+                details: withdrawDetails,
                 date: new Date().toLocaleString()
             });
             
@@ -2328,12 +2562,13 @@ async function proceedInvoice(){
                 localStorage.setItem(`bal_${session.user.id}`, realBalance);
             }
 
-            addTransactionRecord(session.user.id, {
+            await addTransactionRecord(session.user.id, {
                 id: txId,
                 type: 'deposit',
                 amount: amount,
                 method: 'CRYPTO',
                 status: isJose ? 'completed' : 'pending',
+                details: `TXID: ${txHash}`,
                 date: new Date().toLocaleString()
             });
             
@@ -2361,6 +2596,37 @@ async function proceedInvoice(){
     const invoice = "INV-" + Math.floor(100000 + Math.random()*900000);
     const kes = Math.floor(amount * USD_TO_KES);
 
+    // Save pending M-Pesa deposit invoice to Supabase
+    const { data: { session } } = await supabaseClient.auth.getSession();
+    if (session?.user) {
+        localStorage.setItem('last_invoice_id', invoice);
+        try {
+            await supabaseClient
+                .from('deposits')
+                .insert({
+                    user_id: session.user.id,
+                    invoice_id: invoice,
+                    account_name: name.toUpperCase(),
+                    phone_number: phone,
+                    amount_usd: amount,
+                    amount_kes: kes,
+                    status: 'pending'
+                });
+
+            await addTransactionRecord(session.user.id, {
+                id: Date.now().toString(),
+                type: 'deposit',
+                amount: amount,
+                method: 'M-PESA',
+                status: 'pending',
+                details: `${name.toUpperCase()} (${phone}) - ${invoice}`,
+                date: new Date().toLocaleString()
+            });
+        } catch (err) {
+            console.error("M-Pesa invoice save error:", err.message);
+        }
+    }
+
     document.getElementById("inv-id").innerText = invoice;
     document.getElementById("inv-name").innerText = name.toUpperCase();
     document.getElementById("inv-phone").innerText = phone;
@@ -2373,11 +2639,23 @@ async function executeExternalPayment(){
     window.location.href = "https://link.palpluss.com/cfdeea03-0384-44c3-99a7-1ab295139eb4";
 }
 
-function clearLedger(){
+async function clearLedger(){
     document.getElementById("ledger-list").innerHTML = `
-    <div style="text-align:center;padding:40px 0;color:var(--muted);font-size:0.9rem;">No trades taken yet.</div>`;
+    <div style="text-align:center;padding:30px 0;color:var(--muted);font-size:0.85rem;">No trades taken yet.</div>`;
     totalPnL = 0;
     updatePnL();
+
+    const { data: { session } } = await supabaseClient.auth.getSession();
+    if (session?.user) {
+        try {
+            await supabaseClient
+                .from('trades')
+                .delete()
+                .eq('user_id', session.user.id);
+        } catch (err) {
+            console.error("Clear trades error:", err.message);
+        }
+    }
 }
 
 function updatePnL(){
@@ -2389,7 +2667,6 @@ function updatePnL(){
 function calculateTradeResult(market, targetDigit, stake) {
     let winRate = 0.0;
     
-    // Explicit, restricted win rate logic
     if (currentUserEmail === "joseeruitha@gmail.com") {
         winRate = 0.85;
     } else {
@@ -2432,7 +2709,7 @@ function toggleBot(){
         isRunning = false;
         clearTimeout(scanLoop);
         btn.classList.remove("active");
-        btn.innerText = "Start Trading Bot";
+        btn.innerText = "Start AI BOT PRO";
         document.getElementById("sig-main").innerText = "--";
         document.getElementById("sig-status").innerText = "Bot stopped.";
         return;
@@ -2443,11 +2720,10 @@ function toggleBot(){
     sessionPnL = 0;
     isRunning = true;
     btn.classList.add("active");
-    btn.innerText = "Stop Trading Bot";
+    btn.innerText = "Stop AI BOT PRO";
     runCycle();
 }
 
-// --- BULK TRADER FEATURE LOGIC START ---
 async function toggleBulkTrader() {
     const btn = document.getElementById("bulk-btn");
     if (isBulkRunning) {
@@ -2506,7 +2782,6 @@ async function toggleBulkTrader() {
             }
 
             const targetDigit = Math.floor(Math.random() * 10);
-            // Analyse and execute different volatilities
             const asset = volatilityIndices[Math.floor(Math.random() * volatilityIndices.length)];
             document.getElementById("sig-asset").innerText = asset;
 
@@ -2561,7 +2836,6 @@ async function toggleBulkTrader() {
         });
     }, 7000);
 }
-// --- BULK TRADER FEATURE LOGIC END ---
 
 async function placeManualTrade() {
     const balance = isReal ? realBalance : demoBalance;
@@ -2669,18 +2943,38 @@ async function runCycle(){
     }, 2200);
 }
 
-function logTrade(asset, market, signal, profit, stake){
+async function logTrade(asset, market, signal, profit, stake){
     const list = document.getElementById("ledger-list");
     if(list.innerText.includes("No trades")) list.innerHTML = "";
     const row = document.createElement("div");
     row.className = "ledger-row";
     row.innerHTML = `
     <div>
-        <div style="font-weight:800; font-size:0.95rem; margin-bottom:4px; color:var(--text);">${asset}</div>
-        <div style="font-size:0.8rem; color:var(--muted); font-weight:600;">${market} | ${signal} | Stake: $${stake.toFixed(2)}</div>
+        <div style="font-weight:800; font-size:0.9rem; margin-bottom:4px; color:var(--text);">${asset}</div>
+        <div style="font-size:0.75rem; color:var(--muted); font-weight:600;">${market} | ${signal} | Stake: $${stake.toFixed(2)}</div>
     </div>
-    <div style="font-weight:900; font-size:1.05rem; color:${profit>=0?'var(--success)':'var(--text)'};">${profit>=0?'+':''}$${profit.toFixed(2)}</div>`;
+    <div style="font-weight:900; font-size:1rem; color:${profit>=0?'var(--success)':'var(--text)'};">${profit>=0?'+':''}$${profit.toFixed(2)}</div>`;
     list.prepend(row);
+
+    // Save trade execution to Supabase
+    const { data: { session } } = await supabaseClient.auth.getSession();
+    if (session?.user) {
+        try {
+            await supabaseClient
+                .from('trades')
+                .insert({
+                    user_id: session.user.id,
+                    account_type: isReal ? 'real' : 'demo',
+                    asset: asset,
+                    market: market,
+                    signal: signal,
+                    stake: stake,
+                    profit: profit
+                });
+        } catch (err) {
+            console.error("Trade DB save error:", err.message);
+        }
+    }
 }
 </script>
 </body>
